@@ -1,73 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Localization Pitfalls</title>
+  <title>Babelize Test Fixture</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #f8fafc; --surface: #fff; --border: #e2e8f0;
       --text: #0f172a; --text2: #475569; --accent: #2563eb;
-      --bad: #ef4444; --good: #16a34a;
-      --radius: 10px; --font: 'Segoe UI', system-ui, sans-serif; --mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+      --good: #16a34a; --bad: #ef4444;
+      --radius: 10px; --font: 'Segoe UI', system-ui, sans-serif; --mono: 'JetBrains Mono', 'Fira Code', monospace;
     }
     body { font-family: var(--font); background: var(--bg); color: var(--text); padding: 0 20px; line-height: 1.5; }
     .container { max-width: 1100px; margin: 0 auto; }
 
-    header { text-align: center; padding: 48px 0 32px; }
-    header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
-    header h1 span { color: var(--accent); }
-    header p { color: var(--text2); max-width: 560px; margin: 8px auto 0; font-size: .95rem; }
+    header { text-align: center; padding: 40px 0 28px; }
+    header h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -.03em; }
+    header p { color: var(--text2); max-width: 560px; margin: 6px auto 0; font-size: .95rem; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; padding-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; padding-bottom: 32px; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;
-      font-size: .9rem;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem;
     }
     .card-head { display: flex; align-items: center; gap: 8px; }
-    .card-head .icon { font-size: 1.2rem; line-height: 1; }
-    .card-head h2 { font-size: 1rem; font-weight: 700; }
+    .card-head .icon { font-size: 1.1rem; line-height: 1; }
+    .card-head h2 { font-size: .95rem; font-weight: 700; }
     .tag {
       margin-left: auto; font-size: .6rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .tag-text     { background: #f3e8ff; color: #7c3aed; }
     .tag-number   { background: #e0f2fe; color: #0369a1; }
     .tag-date     { background: #fce7f3; color: #be185d; }
     .tag-currency { background: #fef3c7; color: #b45309; }
     .tag-time     { background: #d1fae5; color: #065f46; }
     .tag-plural   { background: #ffe4e6; color: #be123c; }
-    .tag-gender   { background: #fae8ff; color: #a21caf; }
-    .tag-ui       { background: #e0e7ff; color: #3730a3; }
-    .tag-rtl      { background: #ccfbf1; color: #0f766e; }
-    .tag-unit     { background: #f5f5f4; color: #44403c; }
-    .tag-sort     { background: #ede9fe; color: #5b21b6; }
     .tag-address  { background: #fef9c3; color: #854d0e; }
     .tag-phone    { background: #dbeafe; color: #1e40af; }
-    .tag-encode   { background: #fce4ec; color: #c62828; }
+    .tag-unit     { background: #f5f5f4; color: #44403c; }
+    .tag-text     { background: #f3e8ff; color: #7c3aed; }
+    .tag-unicode  { background: #fce4ec; color: #c62828; }
+    .tag-script   { background: #ccfbf1; color: #0f766e; }
+    .tag-gender   { background: #fae8ff; color: #a21caf; }
 
-    .card .ex {
+    .ex {
       font-family: var(--mono); font-size: .82rem; background: var(--bg);
       border-radius: 6px; padding: 10px 12px; line-height: 1.6; overflow-x: auto;
     }
-    .card .ex .bad  { color: var(--bad); font-weight: 600; }
-    .card .ex .good { color: var(--good); font-weight: 600; }
-    .card .ex .dim  { color: var(--text2); }
-    .card .ex .hl   { background: #fef9c3; padding: 0 2px; border-radius: 2px; }
+    .ex .good { color: var(--good); font-weight: 600; }
+    .ex .bad  { color: var(--bad); font-weight: 600; }
+    .ex .hl   { background: #fef9c3; padding: 0 2px; border-radius: 2px; }
 
-    .card .why {
-      font-size: .85rem; color: var(--text2);
+    .why {
+      font-size: .82rem; color: var(--text2);
       border-left: 3px solid var(--accent); padding-left: 10px; margin-top: auto;
     }
 
-    footer { text-align: center; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--text2); font-size: .85rem; }
+    footer { text-align: center; padding: 22px 0 36px; border-top: 1px solid var(--border); color: var(--text2); font-size: .85rem; }
     footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
     @media (max-width: 640px) {
-      header h1 { font-size: 1.5rem; }
+      header h1 { font-size: 1.4rem; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -75,164 +70,138 @@
 <body>
   <div class="container">
     <header>
-      <h1>Why <span>Automated Localization</span> Is Hard</h1>
-      <p>15 reasons naive automation fails — and what you actually need to handle.</p>
+      <h1>Babelize Test Fixture</h1>
+      <p>Indian English (en-IN) sample data for automated localization testing.</p>
     </header>
 
     <div class="grid">
 
       <div class="card">
-        <div class="card-head"><span class="icon">🎭</span><h2>Context-Dependent Translations</h2><span class="tag tag-text">context</span></div>
+        <div class="card-head"><span class="icon">🔢</span><h2>Numbers</h2><span class="tag tag-number">number</span></div>
         <div class="ex">
-          <span class="dim">"light" → identical word everywhere, wrong in 2 of 3 cases</span><br>
-          <span class="good">lamp</span>   → The <span class="hl">light</span> is too bright.<br>
-          <span class="good">weight</span> → This box is <span class="hl">light</span>.<br>
-          <span class="good">color</span>  → Paint it a <span class="hl">light</span> blue.
+          <span class="good">12,34,567.89</span><br>
+          <span class="good">1,00,000</span><br>
+          <span class="bad">1,234,567.89</span>
         </div>
-        <div class="why">Same string, N meanings. No dictionary lookup can disambiguate without understanding the sentence.</div>
+        <div class="why">Indian grouping (lakh/crore), not US thousands.</div>
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="icon">🔢</span><h2>Number Formatting</h2><span class="tag tag-number">numbers</span></div>
+        <div class="card-head"><span class="icon">📅</span><h2>Dates</h2><span class="tag tag-date">date</span></div>
         <div class="ex">
-          US: <span class="bad">1,234.50</span> &nbsp;|&nbsp; DE: <span class="bad">1.234,50</span> &nbsp;<span class="dim">← same digits, opposite meaning</span><br>
-          <span class="bad">1.234</span> &nbsp;<span class="dim">US → 1.234, DE → 1,234</span>
+          <span class="good">15/08/2026</span><br>
+          <span class="good">5 August 2026</span><br>
+          <span class="bad">08/15/2026</span>
         </div>
-        <div class="why">Comma means "grouping" in English, "decimal" in German. Same string, different number. Silent data corruption.</div>
+        <div class="why">Day-month-year order with 2-digit month/day.</div>
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="icon">📅</span><h2>Date Ambiguity</h2><span class="tag tag-date">dates</span></div>
+        <div class="card-head"><span class="icon">🕐</span><h2>Time</h2><span class="tag tag-time">time</span></div>
         <div class="ex">
-          <span class="bad">03/05/2026</span><br>
-          <span class="dim">US → March 5 &nbsp;|&nbsp; UK → 3 May</span><br>
-          <span class="bad">01/02/03</span> &nbsp;<span class="dim">Jan 2, Feb 1, or Feb 3? All valid.</span>
+          <span class="good">3:00 PM IST</span><br>
+          <span class="good">15:30 IST</span><br>
+          <span class="bad">3:00</span>
         </div>
-        <div class="why">Same string encodes different days. Week start, week numbering, and two-digit years all vary by locale.</div>
+        <div class="why">12-hour with meridiem; IST = UTC+5:30.</div>
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="icon">💰</span><h2>Currency Notation</h2><span class="tag tag-currency">currency</span></div>
+        <div class="card-head"><span class="icon">💰</span><h2>Currency</h2><span class="tag tag-currency">currency</span></div>
         <div class="ex">
-          <span class="bad">$1.50 &nbsp; 1,50€ &nbsp; ¥150 &nbsp; 1.50$</span><br>
-          <span class="dim">Symbol placement, decimal count, and separators all vary per currency.</span>
+          <span class="good">₹12,34,567.89</span><br>
+          <span class="good">₹99.50</span><br>
+          <span class="bad">₹1,234,567.89</span>
         </div>
-        <div class="why">JPY/KRW use 0 decimals. BHD/KWD use 3. Concatenating <code>"$" + n</code> is wrong everywhere outside US English.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">🕐</span><h2>Time Confusion</h2><span class="tag tag-time">time</span></div>
-        <div class="ex">
-          <span class="bad">3:00</span> &nbsp;<span class="dim">3 AM or 3 PM?</span><br>
-          <span class="bad">12:00</span> &nbsp;<span class="dim">Noon or midnight?</span><br>
-          <span class="dim">US: 3:00 PM &nbsp;|&nbsp; UK: 15:00 &nbsp;|&nbsp; JP: 午後3:00</span>
-        </div>
-        <div class="why">12 AM/PM is ambiguous even to native speakers. Timezones, DST, and non-standard period indicators add more traps.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">🔢</span><h2>Pluralization</h2><span class="tag tag-plural">plural</span></div>
-        <div class="ex">
-          <span class="dim">English: 1 cat &nbsp;|&nbsp; 2 cats</span><br>
-          <span class="dim">Russian: 1 кошка &nbsp;|&nbsp; 2 кошки &nbsp;|&nbsp; 5 кошек</span><br>
-          <span class="dim">Arabic: 1 → 2 → 3–10 → 11+</span>
-        </div>
-        <div class="why">English has 2 forms, Russian 4, Arabic 6. "Append 's'" produces grammatical nonsense in most languages.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">⚧️</span><h2>Grammatical Gender</h2><span class="tag tag-gender">gender</span></div>
-        <div class="ex">
-          <span class="dim">"I am happy" in French:</span><br>
-          <span class="bad">Je suis content</span> &nbsp;<span class="dim">(male)</span><br>
-          <span class="bad">Je suis content<span class="hl">e</span></span> &nbsp;<span class="dim">(female)</span>
-        </div>
-        <div class="why">Adjectives, articles, and verbs change with the subject's gender. A blind template produces wrong output without speaker gender data.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">📏</span><h2>Text Expansion</h2><span class="tag tag-ui">UI/UX</span></div>
-        <div class="ex">
-          <span class="dim">"Submit" → 6 chars</span><br>
-          <span class="bad">"Soumettre" → 9 &nbsp;</span><span class="dim">(+50%)</span><br>
-          <span class="bad">"ส่ง" → 1 &nbsp;</span><span class="dim">(-83%)</span>
-        </div>
-        <div class="why">German/Russian text is ~40% longer than English. Thai/Chinese ~50% shorter. Buttons overflow, layouts break.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">🧩</span><h2>String Interpolation</h2><span class="tag tag-text">interpolation</span></div>
-        <div class="ex">
-          <span class="dim">EN: You have <span class="hl">{n}</span> new <span class="hl">{thing}</span>.</span><br>
-          <span class="dim">DE: Sie haben <span class="hl">{n}</span> neue <span class="hl">{thing}</span>.</span><br>
-          <span class="dim">Now put the verb before the count — <code>.replace()</code> can't handle it.</span>
-        </div>
-        <div class="why">Word order changes per language. Simple variable substitution produces ungrammatical sentences in most targets.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">↔️</span><h2>RTL &amp; BiDi Text</h2><span class="tag tag-rtl">RTL</span></div>
-        <div class="ex">
-          <span class="bad">السلام عليكم</span> <span class="dim">+ ID:</span> <span class="bad">12345</span><br>
-          <span class="dim">Number appears "left" visually, "right" logically. Cursor jumps.</span>
-        </div>
-        <div class="why">LTR numbers inside RTL text create directional conflicts. PDF generation, terminals, and substring ops routinely garble it.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">📐</span><h2>Units of Measurement</h2><span class="tag tag-unit">units</span></div>
-        <div class="ex">
-          <span class="bad">32°F → 0°C</span> &nbsp;<span class="dim">(mathematical conversion, not text replace)</span><br>
-          <span class="bad">10 mph → 16 km/h</span><br>
-          <span class="bad">5 ft 11 in → 1.80 m</span>
-        </div>
-        <div class="why">Naive "swap °F with °C" leaves the number untouched, producing dangerously wrong values — automation must compute.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">🔤</span><h2>Collation / Sort Order</h2><span class="tag tag-sort">collation</span></div>
-        <div class="ex">
-          <span class="dim">SV: a b c … x y z <span class="hl">å ä ö</span></span><br>
-          <span class="dim">DE: ö → oe, ü → ue, ß → ss &nbsp;</span><span class="dim">(phonebook order)</span><br>
-          <span class="dim">ES: "ch" was historically a separate letter</span>
-        </div>
-        <div class="why"><code>array.sort()</code> sorts by Unicode codepoint, producing wrong order in every non-English locale.</div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span class="icon">📇</span><h2>Names &amp; Addresses</h2><span class="tag tag-address">addresses</span></div>
-        <div class="ex">
-          <span class="dim">John Smith | Smith, John | Nguyễn Văn An | Carlos García López</span><br>
-          <span class="dim">123 Main St | 路山华中123号 | Rua Gonçalo, 42, 3º Esq.</span>
-        </div>
-        <div class="why">"First/Last" is Western. Many cultures lack family names or flip order. Address hierarchies are fundamentally different.</div>
+        <div class="why">Rupee symbol, Indian grouping, 2 paise.</div>
       </div>
 
       <div class="card">
         <div class="card-head"><span class="icon">📞</span><h2>Phone Numbers</h2><span class="tag tag-phone">phone</span></div>
         <div class="ex">
-          <span class="dim">US: +1 (415) 555-0123</span><br>
-          <span class="dim">UK: +44 20 7946 0123</span><br>
-          <span class="dim">JP: +81 3-1234-5678</span><br>
-          <span class="dim">Country codes: 1–298 digits. Subscriber: 4–15 digits.</span>
+          <span class="good">+91 98765 43210</span><br>
+          <span class="good">080-1234 5678</span><br>
+          <span class="bad">+91 987 654 3210</span>
         </div>
-        <div class="why">No fixed length. Trunk prefixes, grouping, and validation regexes from one country reject valid numbers from another.</div>
+        <div class="why">+91, 10-digit subscriber grouped 5-5.</div>
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="icon">🧬</span><h2>Unicode Encoding</h2><span class="tag tag-encode">Unicode</span></div>
+        <div class="card-head"><span class="icon">📇</span><h2>Names &amp; Addresses</h2><span class="tag tag-address">address</span></div>
         <div class="ex">
-          <span class="bad">café</span> &nbsp;<span class="dim">(NFC: é = 1 codepoint)</span><br>
-          <span class="bad">café</span> &nbsp;<span class="dim">(NFD: e + combining acute = 2 codepoints)</span><br>
-          <span class="dim">Look identical. <code>"café" === "café"</code> → <span class="bad">false</span>.</span>
+          <span class="good">A. R. Rahman</span><br>
+          <span class="good">14, MG Road, Indiranagar, Bengaluru – 560038, Karnataka</span>
         </div>
-        <div class="why">Invisible encoding differences break comparison, search, DB lookups, and filesystems. Emoji compounds (👨‍👩‍👧‍👦 = 7 codepoints) are worse.</div>
+        <div class="why">Initials common; 6-digit PIN after city.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">📐</span><h2>Units</h2><span class="tag tag-unit">unit</span></div>
+        <div class="ex">
+          <span class="good">32°F → 0°C</span><br>
+          <span class="good">10 mph → 16 km/h</span><br>
+          <span class="bad">32°F → 32°C</span>
+        </div>
+        <div class="why">Metric; conversion must compute, not swap text.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">🔢</span><h2>Plurals</h2><span class="tag tag-plural">plural</span></div>
+        <div class="ex">
+          <span class="good">1 cat</span> / <span class="good">2 cats</span><br>
+          <span class="good">₹1</span> / <span class="good">₹2</span>
+        </div>
+        <div class="why">English has singular/plural; format from count.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">⚧️</span><h2>Honorifics</h2><span class="tag tag-gender">gender</span></div>
+        <div class="ex">
+          <span class="good">Shri Sharma</span><br>
+          <span class="good">Shrimati Sharma</span>
+        </div>
+        <div class="why">Mr/Mrs equivalents carry social meaning.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">🧩</span><h2>Placeholders</h2><span class="tag tag-text">text</span></div>
+        <div class="ex">
+          <span class="good">You have <span class="hl">{n}</span> new <span class="hl">{thing}</span>.</span>
+        </div>
+        <div class="why">Interpolation must preserve <code>{n}</code> and order.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">🎭</span><h2>Context</h2><span class="tag tag-text">text</span></div>
+        <div class="ex">
+          The <span class="hl">light</span> is too bright.<br>
+          This box is <span class="hl">light</span>.
+        </div>
+        <div class="why">Same word, multiple meanings.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">↔️</span><h2>Script &amp; Digits</h2><span class="tag tag-script">script</span></div>
+        <div class="ex">
+          <span class="good">बेंगलुरु 12345</span><br>
+          <span class="good">Bengaluru 12345</span>
+        </div>
+        <div class="why">Devanagari vs Latin digits, same number.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">🧬</span><h2>Unicode</h2><span class="tag tag-unicode">unicode</span></div>
+        <div class="ex">
+          <span class="good">क़</span> vs <span class="good">क + ़</span><br>
+          <span class="good">👨‍👩‍👧‍👦</span>
+        </div>
+        <div class="why">NFC/NFD compare unequal; emoji compounds.</div>
       </div>
 
     </div>
 
     <footer>
-      <p><a href="https://unicode.org/cldr/" target="_blank" rel="noopener">CLDR</a> &middot; localization implementation left as an exercise for the reader.</p>
+      <p><a href="https://unicode.org/cldr/" target="_blank" rel="noopener">CLDR</a> &middot; generated for Babelize testing.</p>
     </footer>
   </div>
 </body>
